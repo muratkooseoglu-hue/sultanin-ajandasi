@@ -5,7 +5,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this), function () {
   'use strict';
 
-  var SURUM = '1.6.0';
+  var SURUM = '1.7.0';
   var DAKIKA = 60000, SAAT = 3600000, GUN = 86400000;
 
   /* İş tipleri: sekreterin işlerinin sabit kalıpları.

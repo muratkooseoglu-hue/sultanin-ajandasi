@@ -1,3 +1,10 @@
 @echo off
 chcp 65001 >nul
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0durdur.ps1"
+cd /d "%~dp0"
+where node >nul 2>nul
+if errorlevel 1 (
+  echo Node.js bulunamadi.
+  pause
+  exit /b 1
+)
+node durdur.mjs

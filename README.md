@@ -1,27 +1,27 @@
 # Sultanın Ajandası
 
-> **Sürüm 1.6.0** · GitHub: [github.com/muratkooseoglu-hue/sultanin-ajandasi](https://github.com/muratkooseoglu-hue/sultanin-ajandasi)
+> **Sürüm 1.7.0** · GitHub: [github.com/muratkooseoglu-hue/sultanin-ajandasi](https://github.com/muratkooseoglu-hue/sultanin-ajandasi)
 
 ## İndirme ve kurulum (Windows)
-1. GitHub sayfasında yeşil **Code → Download ZIP** düğmesine bas; inen zip dosyasını bir klasöre çıkar.
+1. GitHub sayfasında yeşil **Code → Download ZIP** düğmesine bas. İnen zip dosyasına sağ tık → **Özellikler** → **Engellemeyi kaldır** kutusunu işaretle → **Tamam**; sonra zip dosyasını bir klasöre çıkar. (Bu adım Windows'un "internetten indirildi" uyarısını kaldırır; şirket bilgisayarlarında önerilir.)
 2. Bilgisayarda **Node.js** kurulu olsun (v24 ile denendi; [nodejs.org](https://nodejs.org/tr/download)).
 3. Çıkardığın klasördeki **Kur.cmd** dosyasına çift tıkla. Uygulama `%LOCALAPPDATA%\SultaninAjandasi` klasörüne kurulur; masaüstüne ve başlat menüsüne **Sultanin Ajandasi** kısayolu eklenir ve uygulama açılır.
 4. Panel ekranın sol kenarında ince altın bir çizgi olarak bekler. Fareyi ekranın o kenarına götürüp yarım saniye bekleyince açılır.
 5. Yeni sürümde aynı **Kur.cmd** tekrar çalıştırılabilir; görevler, ayarlar, API anahtarı ve öğrenilenler korunur.
 
-### Otomatik güncelleme
-- Kurulu uygulama açılışta ve 30 dakikada bir GitHub'daki son sürüme bakar. Yeni sürüm çıkınca panelin üstünde **Yeni sürüm hazır · Güncelle** çubuğu görünür; aynı bilgi Ayarlar → **Güncellemeler** bölümündedir.
-- **Güncelle**'ye bas: uygulama yeni sürümü indirir, `veri/` klasörüne dokunmadan kod dosyalarını değiştirir, verilerin bir kopyasını `veri/yedek/guncelleme-...` klasörüne alır ve kendini yeniden başlatır. Yeni sürüm açılınca "Yeni sürüm yüklendi" bildirimi çıkar.
-- Elle güncellemek için kurulum klasöründeki **Guncelle.cmd** ya da Ayarlar → **Güncellemeleri denetle** kullanılır.
+### Güncelleme (elle)
+- Kurulu uygulama açılışta ve 30 dakikada bir GitHub'daki son sürüme sadece **bakar** (küçük bir sürüm denetimi). Yeni sürüm çıkınca panelin üstünde **Yeni sürüm var · İndir** çubuğu görünür; aynı bilgi Ayarlar → **Güncellemeler** bölümündedir.
+- **İndir**'e bas: yeni sürümün zip dosyası tarayıcıda indirilir. Zip dosyasına sağ tık → **Özellikler** → **Engellemeyi kaldır** → **Tamam**, zip'i bir klasöre çıkar ve **Kur.cmd** dosyasına çift tıkla. Kurulum `veri/` klasörüne dokunmaz; görevler, ayarlar ve öğrenilenler korunur.
+- Uygulama kendi kendine dosya indirmez, kendi dosyalarını değiştirmez ve arka planda PowerShell çalıştırmaz. Bu yüzden antivirüslerin şüpheli davranış listesine girmez.
 - **Kaldırma:** Kurulum klasöründeki **Kaldir.cmd** uygulamayı kapatır, kısayolları siler ve istersen klasörü (veriler dahil) kaldırır.
 - Uygulama yalnızca `veri/` klasöründe veri tutar; başka bir bilgisayara taşımak için klasörü kopyalamak ya da Ayarlar → **Yedeği indir** yeterlidir.
 
 ## Güncelleme yayınlama (geliştirici için)
 1. Kod değişikliklerini yap.
-2. `package.json` içindeki `version` ve `logic.js` içindeki `SURUM` değerini artır (ör. `1.6.0` → `1.6.1`). İkisi aynı olmalı.
+2. `package.json` içindeki `version` ve `logic.js` içindeki `SURUM` değerini artır (ör. `1.7.0` → `1.7.1`). İkisi aynı olmalı.
 3. `node tests/logic.test.mjs` testlerini çalıştır; hepsi geçmeli.
-4. Değişiklikleri `main` dalına gönder: `git add -A`, `git commit -m "Sürüm 1.6.1: ..."`, `git push`.
-5. Kurulu bütün kullanıcılar açılışta ya da en geç 30 dakikada yeni sürümü görür; **Güncelle**'ye basınca uygulama kendini yeniler. Ayrı kurulum paketi ya da Release hazırlamaya gerek yoktur; uygulama `main` dalındaki zip dosyasını indirir.
+4. Değişiklikleri `main` dalına gönder: `git add -A`, `git commit -m "Sürüm 1.7.1: ..."`, `git push`.
+5. Kurulu bütün kullanıcılar açılışta ya da en geç 30 dakikada "Yeni sürüm var" çubuğunu görür. **İndir**'e basıp zip'i açıp **Kur.cmd** ile kurarlar. Ayrı kurulum paketi ya da Release hazırlamaya gerek yoktur.
 
 Telefon görüşmesini hoparlöre al, tek düğmeye bas: konuşulanlardan görev kartları çıkar. Kartlar aciliyet, önem ve bekleme süresine göre kendiliğinden sıralanır. Saati gelen ya da 2 saatten uzun bekleyen acil görev en üste çıkar, kırmızı parlar. En üste çıkan her görev, kimse bir şey yapmadan 3 saniyeliğine tek başına büyük görünür.
 
@@ -60,7 +60,7 @@ Uygulama bu bilgisayarda çalışır: Node.js yerel sunucu + Edge uygulama pence
 - Panel durumları: kayıt başlayınca dinler (`idle` karesi), analizde düşünür (`review` karesi), görev eklenince ya da tamamlanınca sevinir (`joy` karesi). Bu durumlarda gezinmeyi bırakır, iş bitince devam eder.
 - Hareketler `prefers-reduced-motion` açık olsa da çalışır.
 
-Bu denetimi `pencere.ps1` arka planda çalışan bir izleyici olarak yapar: sunucu (`/api/pencere`) isteği `veri/pencere.json` dosyasına yazar, izleyici pencereyi Windows API ile konumlandırır, kaydırır ve görünmeyen Edge çerçevesini kırpar. `Baslat.cmd` Edge'yi ekran dışı arka plan kısıtlaması kapalı başlatır; böylece pencere kenarda gizliyken de arayüz fareyi ve ölçüleri anında işler. Tarayıcı sekmesinde açıldığında pencere denetimi çalışmaz; uygulamayı her zaman `Baslat.cmd` ile aç.
+Bu denetimi `pencere.exe` (kaynak `pencere.cs`) arka planda çalışan bir izleyici olarak yapar: sunucu (`/api/pencere`) isteği `veri/pencere.json` dosyasına yazar, izleyici pencereyi Windows API ile konumlandırır, kaydırır ve görünmeyen Edge çerçevesini kırpar. `Baslat.cmd` Edge'yi ekran dışı arka plan kısıtlaması kapalı başlatır; böylece pencere kenarda gizliyken de arayüz fareyi ve ölçüleri anında işler. Tarayıcı sekmesinde açıldığında pencere denetimi çalışmaz; uygulamayı her zaman `Baslat.cmd` ile aç.
 
 ## Yapay zekâ anahtarı (ses analizi için)
 
@@ -156,9 +156,14 @@ Görev listesindeki her görev tek satırdır: sol renkli çizgi önceliği, ba�
 - **Ayarlar** → API anahtarı, model, bağlam sözlüğü (kişiler, firmalar, iş terimleri), **personel grupları** (her satıra bir grup: `Mekanik: Murat, Erşah`), **Görünüm** (yazı boyutu Küçük/Normal/Büyük, panel genişliği 400/440/520 piksel ve arka plan: **Dinamik (ışıklı, hareketli)** ya da **Sade (sabit)** — hemen uygulanır ve hatırlanır), öğrenme özeti ve sıfırlama, JSON yedek indir / geri yükle, örnek veri yükle, tüm görevleri sil.
 - **Yedek indir** artık görevlerin yanında ayarları (kişiler, firmalar, terimler, gruplar, model) ve öğrenilenleri de indirir (API anahtarı hariç). **Yedeği geri yükle** dosyayı doğrular ve kaç görev/ayar/öğrenilen kaydın üzerine yazılacağını sorar; onaylamadan hiçbir şey değişmez, sonrasında **Geri al** ile eski listeye dönülebilir.
 
+### Sürüm 1.7.0
+- PowerShell betikleri kaldırıldı: başlatma, kurulum, kaldırma, durdurma ve pencere izleyicisi artık Node.js (`.mjs`) ve küçük derlenmiş `.exe` dosyalarıyla çalışır (`pencere.cs` → `pencere.exe`, `kisayol.cs` → `kisayol.exe`). Antivirüslerin gizli PowerShell ve kendini güncelleme uyarıları önlenir.
+- Pencere izleyicisi aynı özellikleri korur: çerçevesiz pencere, ekran kenarına yapışma, fareyle açılıp kapanma, saydamlık, her zaman üstte kalma, görev çubuğunda görünmeme.
+- Otomatik indirme kaldırıldı: uygulama artık yalnızca sürüm denetimi yapar; yeni sürümü **İndir** düğmesiyle tarayıcıda zip olarak indirip **Kur.cmd** ile kurarsın (`Guncelle.cmd` kaldırıldı). Sunucu ucu: `GET /api/guncelleme`.
+- Kurulum eski sürümden kalan `.ps1` dosyalarını ve `Guncelle.cmd` dosyasını temizler.
+
 ### Sürüm 1.6.0
-- GitHub'a yükleme ve kurulum: **Kur.cmd** uygulamayı `%LOCALAPPDATA%\SultaninAjandasi` klasörüne kurar, masaüstü ve başlat menüsü kısayolu ekler. **Kaldir.cmd** kaldırır.
-- Otomatik güncelleme: uygulama açılışta ve 30 dakikada bir GitHub'daki `package.json` sürümüne bakar. Yeni sürüm varsa üstte **Yeni sürüm hazır · Güncelle** çubuğu ve Ayarlar → **Güncellemeler** bölümü görünür. **Güncelle** indirir, `veri/` klasörünü korur, yedek alır ve uygulamayı yeniden başlatır. Elle `Guncelle.cmd` de kullanılabilir. Sunucu uçları: `GET/POST /api/guncelleme`.
+- GitHub'a yükleme, kurulum (**Kur.cmd**, **Kaldir.cmd**) ve otomatik güncelleme eklendi.
 
 ### Sürüm 1.5.0
 - Şaşalı ve hareketli görünüm: dönen ışık halesi, parıldayan başlık, yükselen toz, akan üst çizgi, nefes alan düğmeler, kartlarda ışık geçişi, hatırlatmada kırmızı nabız. Arka plan hareketi "Sade" seçilince durur.
@@ -191,13 +196,14 @@ Görev listesindeki her görev tek satırdır: sol renkli çizgi önceliği, ba�
 ## Dosyalar
 | Dosya | Ne yapar |
 |---|---|
-| `Baslat.cmd` / `baslat.ps1` | Sunucuyu (gerekirse) açar, uygulamayı Edge uygulama penceresinde açar |
-| `Kur.cmd` / `kur.ps1` | Kurulum: uygulamayı `%LOCALAPPDATA%\SultaninAjandasi` klasörüne kopyalar, masaüstü ve başlat menüsü kısayolunu oluşturur, başlatır |
-| `Guncelle.cmd` / `guncelle.ps1` | Güncelleme: GitHub'dan son sürümü indirir, verileri koruyarak kurar, uygulamayı yeniden başlatır |
-| `Kaldir.cmd` / `kaldir.ps1` | Kaldırma: uygulamayı kapatır, kısayolları siler, istenirse klasörü kaldırır |
+| `Baslat.cmd` / `baslat.mjs` | Sunucuyu (gerekirse) açar, uygulamayı Edge uygulama penceresinde açar |
+| `Kur.cmd` / `kur.mjs` | Kurulum: uygulamayı `%LOCALAPPDATA%\SultaninAjandasi` klasörüne kopyalar, masaüstü ve başlat menüsü kısayolunu oluşturur, başlatır |
+| `Kaldir.cmd` / `kaldir.mjs` | Kaldırma: uygulamayı kapatır, kısayolları siler, istenirse klasörü kaldırır |
 | `index.html`, `style.css` | Arayüz: panel, bileşenler, Pati katmanı ve stilleri, yapay zekâ rozeti, hafif saydam panel |
-| `Durdur.cmd` / `durdur.ps1` | 5280 portundaki sunucuyu kapatır |
-| `pencere.ps1` | Arka planda çalışan pencere izleyicisi: çerçeveyi kaldırır, sol/sağ kenara yapıştırır, fareyle açılıp kapanırken kaydırır, her zaman üstte tutar |
+| `Durdur.cmd` / `durdur.mjs` | 5280 portundaki sunucuyu kapatır |
+| `pencere.cs` / `pencere.exe` | Arka planda çalışan pencere izleyicisi (C#, .NET): çerçeveyi kaldırır, sol/sağ kenara yapıştırır, fareyle açılıp kapanırken kaydırır, her zaman üstte tutar. Derleme: `csc.exe /nologo /target:winexe /out:pencere.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll pencere.cs` |
+| `kisayol.cs` / `kisayol.exe` | Kurulumun masaüstü ve başlat menüsü kısayolunu (.lnk) oluşturan küçük araç |
+| `arac.mjs` | Betiklerin ortak yardımcıları: port, sunucu/izleyici kapatma, kısayol klasörleri, simge yolu |
 | `server.mjs` | Yerel sunucu: statik dosyalar + `/api/ayarlar` + `/api/analiz` + `/api/ogren` + `/api/gorevler` + `/api/devir` + `/api/pencere` + `/api/kapat` |
 | `pati/` | Pati'nin kareleri: 54 WebP (`pati-<eylem>-<0..N>.webp`; Mimi, MIT) ve `LISANS.txt` (atıf, kaynak adres, değişiklik notu) |
 | `logic.js` | Saf mantık: skor/sıralama, geri sayım, şablonlar, aşama ilerletme, yerel analiz, devir metni |
@@ -206,6 +212,7 @@ Görev listesindeki her görev tek satırdır: sol renkli çizgi önceliği, ba�
 | `veri/` | Çalışırken oluşur: `ayarlar.json` (anahtar), `ogrenme.json` (öğrenilenler), `gorevler.json` (görevler), `devirler.json` (gün devri geçmişi), `yedek/` (günlük otomatik yedekler, son 14 gün), `profil/` (Edge profili), `sunucu.log` |
 
 ## Doğrulama
+- Sürüm 1.7.0: PowerShell betikleri kaldırıldı; `pencere.exe` (C#, kaynak `pencere.cs`) gerçek Edge penceresiyle denendi: pencere bulundu, `aciliyor`/`kapaniyor` kaydırması ve `veri/pencere-durum.json` (`bulundu:true`, `acik:false`) çalıştı; süreç listesinde yalnız `node` ve `pencere` vardı, PowerShell yoktu. `kur.mjs` geçici klasöre kurulumu (22 dosya/klasör, `veri` hariç), `kisayol.exe` .lnk oluşturmayı, `kaldir.mjs` gecikmeli klasör silmeyi, `arac.mjs` çalışan sunucuyu bulmayı denedi. `/api/guncelleme` artık yalnızca `GET` döndürür (`repo`, `dal` alanlarıyla).
 - `node tests/logic.test.mjs` → 165 kontrol geçti (skor/sıralama, panik ve saat kuralları, saat ayrıştırma, şablonlar, aşama ilerletme, yapay zekâ sonucu doğrulama, yerel analiz, öğrenme temizliği, düzeltme uygulama, arama/filtre, devir metni, örnek veri; yeni: sabitleme, sıralama seçimi, Sabit ve Saati gelen filtreleri, hızlı erteleme, tekrarlayan görev, mükerrer bulma, not geçmişi, kaçırılan uyarı listesi, yedek doğrulama).
 - Sürüm 1.2.0 duman testi geçici kopyada sunucu + başsız Edge (CDP) ile denendi (53/53): görev ekleme + günlük tekrar; mükerrer uyarısında onay hayır → eklenmedi; sabitleme; 10 dk erteleme; silme → bildirimden **Geri al**; firmaya tıklayıp süzme; sıralama seçimi; toplu seçim (kart tıklama, Tümünü Seç, çubuk); geçmiş saate düzenleme → uyarı çubuğu → **Gördüm**; tekrarlayan görevi tamamlayınca yeni tekrarın açılması; Tamamlananlar'da düzenle/sil/temizle düğmeleri; Ayarlar'da personel grupları düzenlenip kaydedilmesi, yazı boyutu ve panel genişliğinin anında uygulanması; öğrenilen tek firmayı × ile silme; Gün Devri'nin kaydedilmesi ve eski raporun gösterilmesi; `N`, `B`, `Esc` kısayolları; `veri/gorevler.json` dosyasına yazma, `veri/yedek/gorevler-*.json` otomatik yedeği (ayarlar + öğrenme var, apiKey yok); localStorage boşken görevlerin dosyadan geri yüklenmesi; sayfada JS hatası yok.
 - Yeni öğrenme, ses taslakları, arama/filtre ve Görev Ekle geliştirmeleri geçici proje kopyasında sunucu + başsız Edge (CDP) ile denendi (50/50): eski hatalı "belirsiz" kişi okunurken temizlendi; ses metni olmayan manuel düzeltme eski → yeni olarak öğrenildi; firma/kişi/terim öğrenildi; yeni kişi kutusu kişiyi seçti ve öğrendi; arama, boş sonuç ve filtre çipleri çalıştı; yazı analizi doğrudan eklemek yerine **Görev Taslakları** penceresini açtı, firma düzenlenip seçilen taslak eklendi, firmasız zorunlu taslak eklenmedi, **Vazgeç** hiçbir şey eklemedi; Ayarlar → **Öğrenilenleri gör** kişi/firma/terim/düzeltmeleri gösterdi. Bu testten sonra eklenen Ek bilgi seçenekleri, taslak tip etiketi güncellemesi, Seçimi Kaldır düğmesi ve taslak ek bilgi kutusu da aynı yöntemle ayrıca denendi (24/24).
@@ -227,5 +234,5 @@ Görev listesindeki her görev tek satırdır: sol renkli çizgi önceliği, ba�
 - Aynı anda tek kayıt/analiz yapılır, kayıt en fazla 10 dakikadır.
 - Uyarılar sesli değildir ve Windows bildirimi göndermez; saati gelen görevler panel içindeki uyarı çubuğu, kırmızı kart ve 3 saniyelik öne çıkan kartla gösterilir.
 - Yerel analiz kural tabanlıdır: basit cümlelerde iyi, çok parazitli ya da dolaylı anlatımlarda yapay zekâ kadar iyi değildir.
-- Pencere denetimi `pencere.ps1` izleyicisine dayanır; Edge her açıldığında izleyicinin çalışıyor olması gerekir. `Baslat.cmd` bunu kendiliğinden başlatır. Pencere açıkken sunucu kapansa bile panel çalışmaya devam eder; `Durdur.cmd` sunucuyu kapatır, paneli kapatmak için Ayarlar → Uygulamayı kapat kullan.
+- Pencere denetimi `pencere.exe` izleyicisine dayanır; Edge her açıldığında izleyicinin çalışıyor olması gerekir. `Baslat.cmd` bunu kendiliğinden başlatır. Pencere açıkken sunucu kapansa bile panel çalışmaya devam eder; `Durdur.cmd` sunucuyu kapatır, paneli kapatmak için Ayarlar → Uygulamayı kapat kullan.
 - Tek pencere/tek kullanıcı içindir; cihazlar arası eşitleme yoktur (JSON yedekle taşınabilir).

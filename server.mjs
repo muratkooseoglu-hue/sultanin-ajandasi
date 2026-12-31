@@ -18,16 +18,12 @@ const gorevDosya = join(veriKlasor, 'gorevler.json');
 const hatirlatmaDosya = join(veriKlasor, 'hatirlatmalar.json');
 const yedekKlasor = join(veriKlasor, 'yedek');
 const devirDosya = join(veriKlasor, 'devirler.json');
-const guncellemeDurumDosya = join(veriKlasor, 'guncelleme-durum.json');
-const guncellemeIstekDosya = join(veriKlasor, 'guncelleme-istek.json');
 /* Güncellemeler bu GitHub deposundan gelir; çatal (fork) için ortam değişkeniyle değiştirilebilir. */
 const GITHUB_KULLANICI = process.env.SULTAN_GITHUB_KULLANICI || 'muratkooseoglu-hue';
 const GITHUB_REPO = process.env.SULTAN_GITHUB_REPO || 'sultanin-ajandasi';
 const GITHUB_DAL = process.env.SULTAN_GITHUB_DAL || 'main';
 let SURUM = '0.0.0';
 try { SURUM = String(JSON.parse(readFileSync(join(kok, 'package.json'), 'utf8')).version || SURUM); } catch {}
-const SUNUCU_BASLANGIC = Date.now();
-
 const varsayilanModel = 'gemini-3.5-flash-lite';
 /* Google eski modeli kapattığında kayıtlı ayar otomatik yeni varsayılana geçer. */
 const emekliModeller = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
@@ -556,7 +552,7 @@ async function devirKaydet(govde) {
   return { kod: 200, govde: { tamam: true, liste: temiz } };
 }
 
-/* --- güncelleme: GitHub'daki package.json sürümüne bakar, guncelle.ps1 ile kurar --- */
+/* --- güncelleme: GitHub'daki package.json sürümüne bakar; yeni sürüm elle indirilip Kur.cmd ile kurulur --- */
 function surumParcala(s) {
   return String(s == null ? '' : s).replace(/[^0-9.]/g, '').split('.').filter((x) => x !== '').map((x) => Number(x) || 0);
 }
@@ -569,12 +565,6 @@ function surumKarsilastir(a, b) {
     if (x > y) return 1;
   }
   return 0;
-}
-async function guncellemeDurumuOku() {
-  try {
-    const d = JSON.parse(String(await readFile(guncellemeDurumDosya, 'utf8')).replace(/^\uFEFF/, ''));
-    return d && typeof d === 'object' ? d : {};
-  } catch { return {}; }
 }
 let guncellemeOnbellek = { zaman: 0, veri: null };
 async function guncellemeKontrol(zorla) {
@@ -599,12 +589,10 @@ async function guncellemeKontrol(zorla) {
 }
 async function guncellemeBilgi(zorla) {
   const v = await guncellemeKontrol(zorla);
-  const durum = await guncellemeDurumuOku();
-  const azOnce = Boolean(durum && durum.basarili === true && Number(durum.sonGuncelleme) > SUNUCU_BASLANGIC && durum.yeni === SURUM);
-  return { tamam: true, ...v, mevcut: SURUM, repo: `${GITHUB_KULLANICI}/${GITHUB_REPO}`, dal: GITHUB_DAL, sonGuncelleme: durum && durum.basarili ? Number(durum.sonGuncelleme) || 0 : 0, azOnceGuncellendi: azOnce };
+  return { tamam: true, ...v, mevcut: SURUM, repo: `${GITHUB_KULLANICI}/${GITHUB_REPO}`, dal: GITHUB_DAL };
 }
 
-/* --- Windows penceresi: cercevesiz kenar cekmecesi (pencere.ps1 izleyicisi) --- */
+/* --- Windows penceresi: cercevesiz kenar cekmecesi (pencere.exe izleyicisi, kaynak pencere.cs) --- */
 async function izleyiciCalisiyor() {
   try {
     const pid = Number(String(await readFile(pencerePidDosya, 'utf8')).trim());
@@ -617,11 +605,7 @@ async function izleyiciGaranti() {
   if (await izleyiciCalisiyor()) return true;
   try {
     await mkdir(veriKlasor, { recursive: true });
-    const betik = join(kok, 'pencere.ps1');
-    const cocuk = spawn('powershell.exe', [
-      '-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden',
-      '-File', betik, '-Komut', 'izle', '-Kok', kok
-    ], { cwd: kok, stdio: 'ignore', windowsHide: true });
+    const cocuk = spawn(join(kok, 'pencere.exe'), ['-Kok', kok], { cwd: kok, stdio: 'ignore', windowsHide: true });
     cocuk.unref();
     return true;
   } catch (e) {
@@ -780,27 +764,6 @@ const sunucu = createServer(async (req, res) => {
     if (urlYolu === '/api/guncelleme' && req.method === 'GET') {
       const zorla = /[?&]zorla=1/.test(req.url || '');
       return jsonYaz(res, 200, await guncellemeBilgi(zorla));
-    }
-
-    if (urlYolu === '/api/guncelleme' && req.method === 'POST') {
-      try {
-        const bilgi = await guncellemeKontrol(true);
-        if (!bilgi.var) {
-          return jsonYaz(res, 200, { tamam: false, guncel: true, mevcut: SURUM, yeni: bilgi.yeni, hata: bilgi.hata || 'Uygulama zaten güncel.' });
-        }
-        await mkdir(veriKlasor, { recursive: true });
-        await writeFile(guncellemeIstekDosya, JSON.stringify({ zaman: Date.now(), mevcut: SURUM, hedef: bilgi.yeni }), 'utf8');
-        await gunluk(`Güncelleme başlatıldı: ${SURUM} -> ${bilgi.yeni}`);
-        const cocuk = spawn('powershell.exe', [
-          '-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden',
-          '-File', join(kok, 'guncelle.ps1'), '-Kok', kok
-        ], { cwd: kok, stdio: 'ignore', windowsHide: true, detached: true });
-        cocuk.unref();
-        return jsonYaz(res, 200, { tamam: true, basladi: true, mevcut: SURUM, yeni: bilgi.yeni });
-      } catch (e) {
-        await gunluk('Güncelleme başlatılamadı: ' + (e && e.message));
-        return jsonYaz(res, 500, { tamam: false, hata: 'Güncelleme başlatılamadı.' });
-      }
     }
 
     if (urlYolu === '/api/devir' && req.method === 'GET') {

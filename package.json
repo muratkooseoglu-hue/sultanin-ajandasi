@@ -1,7 +1,7 @@
 {
   "name": "sultanin-ajandasi",
   "private": true,
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Sultanın Ajandası — sesle görev çıkaran, aciliyete ve beklemeye göre sıralayan masaüstü görev HUD'u",
   "license": "MIT",
   "repository": {

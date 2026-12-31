@@ -100,9 +100,8 @@
     genislik: PENCERE_GENISLIK,
     yaziBoyutu: 'normal',
     arkaHareket: true,
-    guncelleme: { mevcut: '', yeni: '', var: false, hata: '', kontrolEdiliyor: false },
+    guncelleme: { mevcut: '', yeni: '', var: false, hata: '', repo: '', dal: '', kontrolEdiliyor: false },
     guncellemeKapatildi: false,
-    guncellemeToast: false,
     toplu: false,
     secili: {},
     geriAl: null,
@@ -726,11 +725,15 @@
       }));
     } catch (e) {}
   }
-  /* --- güncelleme: sunucu GitHub'daki son sürüme bakar, guncelle.ps1 kurar --- */
+  /* --- güncelleme: sunucu GitHub'daki son sürüme bakar; yeni sürüm elle indirilip Kur.cmd ile kurulur --- */
+  function guncellemeZipAdresi() {
+    var g = durum.guncelleme;
+    return 'https://github.com/' + (g.repo || 'muratkooseoglu-hue/sultanin-ajandasi') + '/archive/refs/heads/' + (g.dal || 'main') + '.zip';
+  }
   function guncellemeDurumMetni() {
     var g = durum.guncelleme;
     if (g.kontrolEdiliyor) return 'Denetleniyor…';
-    if (g.var) return '<span class="guncelleme-var">Yeni sürüm hazır: <b>' + esc(g.yeni) + '</b></span> <button type="button" class="mini kucuk" data-guncelle="1">Şimdi güncelle</button>';
+    if (g.var) return '<span class="guncelleme-var">Yeni sürüm var: <b>' + esc(g.yeni) + '</b></span> <button type="button" class="mini kucuk" data-guncelle="1">İndir</button>';
     if (!g.mevcut) return 'Sürüm bilgisi alınamadı.';
     if (g.hata) return 'Sürüm ' + esc(g.mevcut) + ' · ' + esc(g.hata);
     return 'Sürüm ' + esc(g.mevcut) + ' · Uygulama güncel.';
@@ -741,8 +744,8 @@
     var g = durum.guncelleme;
     if (!g.var || durum.guncellemeKapatildi) { bar.hidden = true; bar.innerHTML = ''; return; }
     bar.hidden = false;
-    bar.innerHTML = '<span class="guncelleme-metin">Yeni sürüm hazır: <b>' + esc(g.yeni) + '</b></span>'
-      + '<button type="button" class="mini kucuk guncelleme-btn" data-guncelle="1">Güncelle</button>'
+    bar.innerHTML = '<span class="guncelleme-metin">Yeni sürüm var: <b>' + esc(g.yeni) + '</b></span>'
+      + '<button type="button" class="mini kucuk guncelleme-btn" data-guncelle="1">İndir</button>'
       + '<button type="button" class="mini kucuk" data-guncelle-sonra="1">Sonra</button>';
   }
   async function guncellemeDenetle(zorla) {
@@ -753,38 +756,22 @@
       if (!y.ok) { durum.guncelleme.kontrolEdiliyor = false; return null; }
       var v = await y.json();
       if (!v || v.tamam === false) { durum.guncelleme.kontrolEdiliyor = false; return null; }
-      durum.guncelleme = { mevcut: v.mevcut || durum.guncelleme.mevcut || '', yeni: v.yeni || '', var: !!v.var, hata: v.hata || '', kontrolEdiliyor: false };
+      durum.guncelleme = { mevcut: v.mevcut || durum.guncelleme.mevcut || '', yeni: v.yeni || '', var: !!v.var, hata: v.hata || '', repo: v.repo || durum.guncelleme.repo || '', dal: v.dal || durum.guncelleme.dal || '', kontrolEdiliyor: false };
       guncellemeCiz();
       var ayarDurum = el('a-guncelleme-durum');
       if (ayarDurum) ayarDurum.innerHTML = guncellemeDurumMetni();
-      if (v.azOnceGuncellendi && !durum.guncellemeToast) {
-        durum.guncellemeToast = true;
-        bildir('Yeni sürüm yüklendi: ' + durum.guncelleme.mevcut, { sure: 7000 });
-      }
       return durum.guncelleme;
     } catch (e) {
       durum.guncelleme.kontrolEdiliyor = false;
       return null;
     }
   }
-  async function guncellemeYap() {
+  function guncellemeYap() {
     if (!durum.sunucuVar) { bildir('Sunucuya ulaşılamıyor.'); return; }
     var g = durum.guncelleme;
     if (!g.var) { bildir('Uygulama zaten güncel.'); return; }
-    if (!window.confirm('Yeni sürüm (' + g.yeni + ') indirilip kurulsun mu?\nUygulama yeniden başlayacak. Görevlerin ve ayarların korunur.')) return;
-    bildir('Güncelleme indiriliyor, uygulama yeniden başlatılacak…', { sure: 9000 });
-    try {
-      var y = await fetch('/api/guncelleme', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-      var v = {};
-      try { v = await y.json(); } catch (e) {}
-      if (v && v.tamam && v.basladi) {
-        var bar = el('guncelleme-bar');
-        if (bar) { bar.hidden = true; bar.innerHTML = ''; }
-        bildir('Güncelleniyor: ' + (v.yeni || g.yeni) + ' …', { sure: 10000 });
-      } else {
-        bildir((v && v.hata) || 'Güncelleme başlatılamadı.');
-      }
-    } catch (e) { bildir('Güncelleme isteği gönderilemedi.'); }
+    window.open(guncellemeZipAdresi(), '_blank', 'noopener');
+    bildir('Yeni sürümün zip dosyası indiriliyor. İndikten sonra zip\'i bir klasöre açıp Kur.cmd dosyasına çift tıkla; görevlerin ve ayarların korunur.', { sure: 12000 });
   }
 
   function gorunumUygula() {
@@ -2241,7 +2228,7 @@
       + '<p class="ayar-notu">Bu ayarlar hemen uygulanır ve bu bilgisayarda saklanır.</p>'
       + '<div class="bolum-baslik">Güncellemeler</div>'
       + '<p class="ayar-notu" id="a-guncelleme-durum">' + guncellemeDurumMetni() + '</p>'
-      + '<p class="ayar-notu">Uygulama açılışta ve 30 dakikada bir GitHub\'taki son sürüme bakar. Yeni sürüm çıkınca üstte <b>Güncelle</b> düğmesi görünür; basınca indirir, kurar ve kendini yeniden başlatır. Görevlerin, ayarların ve öğrenilenler korunur.</p>'
+      + '<p class="ayar-notu">Uygulama açılışta ve 30 dakikada bir GitHub\'taki son sürüme bakar. Yeni sürüm çıkınca üstte <b>İndir</b> düğmesi görünür; basınca yeni sürümün zip dosyası tarayıcıda indirilir. Zip dosyasını bir klasöre açıp <b>Kur.cmd</b> dosyasına çift tıkla; görevlerin, ayarların ve öğrenilenler korunur. Uygulama kendi kendine dosya indirmez ya da kendi dosyalarını değiştirmez.</p>'
       + '<div class="yedek-satir" style="margin-bottom:4px"><button type="button" class="mini" id="a-guncelle-denetle">Güncellemeleri denetle</button></div>'
       + '<div class="bolum-baslik">Pencere</div>'
       + '<p class="ayar-notu">Pencere çerçevesizdir ve ekranın sol ya da sağ kenarına yapışık durur. Fareyi ekranın o kenarına götürünce panel yumuşak bir kaymayla kenardan çıkar; fare panelden ayrılınca geri çekilir. Gizliyken ekran kenarında yalnızca ince altın bir çizgi görünür. <b>Sağa Al / Sola Al</b> kenarı değiştirir, <b>Gizle</b> paneli hemen geri çeker.</p>'

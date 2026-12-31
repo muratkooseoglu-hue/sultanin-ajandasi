@@ -338,7 +338,7 @@ eq('yedek kişileri temizler', yedek.ayarlar.kisiler.join(','), 'Ali');
 eq('yedek grupları taşır', yedek.ayarlar.gruplar.length, 1);
 eq('yedek düzeltmeleri süzer', yedek.ogrenme.duzeltmeler.length, 1);
 eq('geçersiz yedek null', A.yedekDogrula({}), null);
-eq('sürüm 1.6.0', A.SURUM, '1.6.0');
+eq('sürüm 1.7.0', A.SURUM, '1.7.0');
 
 console.log(pass + ' kontrol geçti, ' + fail + ' kaldı.');
 process.exit(fail ? 1 : 0);
