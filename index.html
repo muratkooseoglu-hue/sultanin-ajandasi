@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Sultanın Ajandası</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="taraf-sol arka-hareket">
+  <div class="zemin" aria-hidden="true">
+    <span class="isik isik-1"></span>
+    <span class="isik isik-2"></span>
+    <span class="isik isik-3"></span>
+    <span class="zemin-izgara"></span>
+  </div>
+  <div id="kabuk">
+    <div id="kenar" class="kenar" aria-hidden="true"></div>
+
+    <div id="uygulama" class="uygulama">
+      <header class="ust">
+        <div class="marka">
+          <div class="marka-metin">
+            <h1>Sultanın Ajandası</h1>
+            <div class="asistan-satir"><span class="ai-kivilcim" aria-hidden="true">✦</span> Yapay Zekâ Asistanı <span class="asistan-kedi">Pati</span></div>
+            <p id="ust-tarih" class="soluk">—</p>
+          </div>
+        </div>
+        <div class="ust-dugmeler">
+          <button id="btn-taraf" class="ust-dugme" type="button" title="Pencereyi ekranın diğer kenarına yerleştir">Sağa Al</button>
+          <button id="btn-gizle" class="ust-dugme" type="button" title="Pencereyi kenara gizle">Gizle</button>
+          <button id="btn-ayarlar" class="ust-dugme" type="button" title="Ayarlar">Ayarlar</button>
+        </div>
+      </header>
+
+      <div id="guncelleme-bar" class="guncelleme-bar" role="status" hidden></div>
+
+      <section class="asistan-kart" aria-label="Yapay zekâ asistanı Pati">
+        <div class="asistan-bilgi">
+          <div class="asistan-ad">Pati <span class="asistan-unvan">Yapay Zekâ Asistanı</span><span class="asistan-mini"><span class="ai-nokta" aria-hidden="true"></span> çevrimiçi · bu bilgisayarda çalışır</span></div>
+          <div id="asistan-metin" class="asistan-metin" aria-live="polite">Hazırım. Kayıt Başlat'a bas; konuşmayı dinleyip görev çıkarayım.</div>
+        </div>
+      </section>
+
+      <div class="ekle-satir">
+        <button id="btn-gorev-ekle" class="gorev-ekle" type="button">+ Görev Ekle</button>
+        <button id="btn-hatirlatma-ekle" class="gorev-ekle ikincil" type="button">+ Hatırlatma Ekle</button>
+      </div>
+
+      <section class="ses" aria-label="Yapay zekâ asistanı ile sesle görev ekle">
+        <div class="ses-dugme">
+          <button id="btn-mikrofon" class="mikrofon" type="button" aria-label="Kaydı başlat">Kayıt Başlat</button>
+          <button id="btn-kayit-iptal" class="mini kucuk kayit-iptal" type="button" hidden title="Kaydı iptal et ve sil">Vazgeç</button>
+        </div>
+        <div class="ses-orta">
+          <div id="ses-durum" class="ses-durum">Telefonu hoparlöre al, Kayıt Başlat'a bas. Bitince tekrar bas; taslakları görüp seçtiklerini eklersin.</div>
+          <div id="ses-metin" class="ses-metin" aria-live="polite"></div>
+          <details class="metin-detay">
+            <summary>Yazarak ya da yapıştırarak analiz et</summary>
+            <textarea id="ses-yazi" rows="2" placeholder="Duyduğun cümleyi yaz ya da yapıştır…"></textarea>
+            <button id="btn-metin-analiz" class="mini" type="button">Analiz Et</button>
+          </details>
+        </div>
+      </section>
+
+      <section id="hatirlatma-bolme" class="hatirlatma-bolme" aria-label="Hatırlatmalar" hidden>
+        <div class="hatirlatma-ust"><span class="hatirlatma-bas">Hatırlatmalar</span><span id="hatirlatma-sayi" class="soluk"></span></div>
+        <div id="hatirlatma-liste" class="hatirlatma-liste"></div>
+      </section>
+
+      <div class="ozet-satir" id="ozet-satir" aria-live="polite"></div>
+      <div id="uyari-bar" class="uyari-bar" role="alert" hidden></div>
+      <div class="liste-arac">
+        <div class="liste-ust-satir">
+          <input id="liste-arama" class="girdi liste-arama" type="search" placeholder="Görev ara: başlık, firma, kişi…" aria-label="Görevlerde ara" autocomplete="off">
+          <select id="liste-sirala" class="girdi liste-sirala" aria-label="Görev sıralaması" title="Sıralama">
+            <option value="onerilen">Önerilen</option>
+            <option value="yeni">En yeni</option>
+            <option value="firma">Firma A-Z</option>
+          </select>
+        </div>
+        <div id="liste-filtre" class="filtre-satir" role="group" aria-label="Görev filtresi"></div>
+        <div class="toplu-satir"><button id="btn-toplu" class="mini kucuk" type="button" title="Birden çok görev seç (B)">Toplu seç</button></div>
+      </div>
+      <div id="toplu-bar" class="toplu-bar" hidden></div>
+      <main id="liste" class="liste" aria-label="Görevler"></main>
+      <footer class="alt">
+        <button id="btn-tamamlanan" class="mini" type="button">Tamamlananlar <span id="tamam-sayi">0</span></button>
+        <button id="btn-devir" class="mini" type="button">Gün Devri</button>
+      </footer>
+      <div id="pati-katman" class="pati-katman">
+        <div class="kedi-kutu" id="kedi-kutu" data-dur="otur" data-yon="sag">
+          <div class="efekt efekt-parilti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="efekt efekt-dalga" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="efekt efekt-dusun" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="efekt efekt-kutlama" aria-hidden="true">
+            <i class="k-kalp" style="--x:-42px;--y:-44px;--d:.05s">♥</i>
+            <i class="k-yildiz" style="--x:32px;--y:-52px;--d:.0s">✦</i>
+            <i class="k-kalp" style="--x:50px;--y:-16px;--d:.22s">♥</i>
+            <i class="k-yildiz" style="--x:-28px;--y:-60px;--d:.14s">✦</i>
+            <i class="k-nokta" style="--x:12px;--y:-64px;--d:.3s"></i>
+            <i class="k-nokta" style="--x:-54px;--y:-12px;--d:.4s"></i>
+          </div>
+          <div class="kedi-golge" aria-hidden="true"></div>
+          <div class="kedi-yon">
+            <div class="kedi-zip">
+              <img id="kedi-resim" class="kedi-resim" src="pati/pati-idle-0.webp" alt="" draggable="false">
+            </div>
+          </div>
+          <div class="kb-zzz" aria-hidden="true"><i>Z</i><i>z</i><i>z</i></div>
+          <div class="kedi-sevgi" id="kedi-sevgi" aria-hidden="true"></div>
+          <div id="kedi-balon" class="kedi-balon" role="status" aria-live="polite"></div>
+          <button id="kedi-tik" class="kedi-tik" type="button" aria-label="Pati'yi sev" title="Pati'yi sev"></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="katman"></div>
+    <div id="spot" class="spot" hidden></div>
+    <div id="bildirim" role="status" aria-live="polite"></div>
+    <datalist id="firma-listesi"></datalist>
+    <datalist id="kisi-listesi"></datalist>
+  </div>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

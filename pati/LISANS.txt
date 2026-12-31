@@ -1,0 +1,48 @@
+Pati kedi kareleri — Mimi (beyaz, iki renkli gözlü yavru kedi)
+
+Kaynak: https://github.com/wangyu-geek/gpt-pet-mimi
+Özgün dosyalar: mimi/spritesheet.webp (1536×1872, 8×9 kare, 192×208 hücre) ve
+mimi/extensions/{sleeping,haha,eat,fish}.webp (1152×208, 6 kare, 192×208 hücre).
+
+Yapılan değişiklikler:
+- Atlas ve uzantı şeritlerindeki 192×208 piksellik hücreler ayrı WebP karelere
+  (pati-<eylem>-<0..N>.webp) bölündü; görsel içerik değiştirilmedi.
+- Eşleme:
+  idle   ← spritesheet satır 0 (6 kare)
+  walk   ← spritesheet satır 1, running-right (8 kare)
+  pet    ← spritesheet satır 3, waving (4 kare)
+  work   ← spritesheet satır 7, running/çalışma (6 kare)
+  review ← spritesheet satır 8, review (6 kare)
+  sleep  ← extensions/sleeping.webp (6 kare)
+  eat    ← extensions/eat.webp (6 kare)
+  fish   ← extensions/fish.webp (6 kare)
+  joy    ← extensions/haha.webp (6 kare)
+- Kullanılmayan atlas satırları (running-left, jumping, failed, waiting) ve
+  "kos"/"wake" sanal hareketleri (walk ve sleep karelerinin sırasıyla hızlı ve
+  ters oynatılması) ayrı dosya gerektirmez.
+- Depo README'sine göre özgün karakter görselleri yapay zekâ görsel üretimiyle
+  oluşturulmuş ve şeffaf karelere dönüştürülmüştür.
+
+Lisans (MIT):
+
+MIT License
+
+Copyright (c) 2026 Mimi contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

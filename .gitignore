@@ -1,0 +1,7 @@
+# Kullanıcı verisi (API anahtarı, tarayıcı profili, günlük)
+veri/
+*.log
+*.tmp
+node_modules/
+kurulum/
+*.zip

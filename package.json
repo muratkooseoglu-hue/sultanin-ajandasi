@@ -1,0 +1,15 @@
+{
+  "name": "sultanin-ajandasi",
+  "private": true,
+  "version": "1.6.0",
+  "description": "Sultanın Ajandası — sesle görev çıkaran, aciliyete ve beklemeye göre sıralayan masaüstü görev HUD'u",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muratkooseoglu-hue/sultanin-ajandasi.git"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/logic.test.mjs"
+  }
+}
